@@ -271,7 +271,7 @@ Bridge MCP servers read these from the environment of the process that starts th
 | `AGY_BIN` | Path to the Antigravity CLI when `agy` is not on `PATH`. |
 | `AEO_AGY_TIMEOUT_MINUTES` | Antigravity delegation timeout in minutes (default 15; clamped 1..18). |
 | `AEO_MAX_REPORT_CHARS` | Max inline engineer report characters in MCP tool results (default 32000; clamped 4000..200000). Full report is also saved under `<worktree root>/runs/<id>/report.md`. Both bridges honor it. |
-| `AEO_AGY_FALLBACK_MODELS` | Comma-separated Gemini slugs to try on quota exhaustion (default `gemini-3.8-flash-high`; `none` disables). |
+| `AEO_AGY_FALLBACK_MODELS` | Comma-separated Gemini slugs to try on quota exhaustion (default `gemini-4-neon-high,gemini-4-carbon-high,gemini-4-hydrogen-high`; `none` disables). |
 | `AEO_WORKTREE_ROOT` | Directory for bridge-owned worktrees (default under the OS temp directory). |
 | `AEO_WORKTREE_TTL_HOURS` | Hours before unapplied delegations are swept on a new isolated delegation (default 24; `0` disables). |
 
@@ -293,7 +293,7 @@ A live edit still needs a logged-in `agy`:
 agy -p "Reply with the single word ready." --mode accept-edits --output-format json --print-timeout 2m
 ```
 
-Timeouts, print-timeout, and process kill limits are documented in the [Antigravity bridge README](../bridge/antigravity-mcp/README.md). On model quota exhaustion the bridge retries with the models listed in `AEO_AGY_FALLBACK_MODELS` (default `gemini-3.8-flash-high`; `none` disables) before returning `quota_or_auth_failure`. Worktree isolation (`isolation: "worktree"`) runs the engineer in a detached worktree for parallel delegations, applied via `apply_delegation`; a successful apply removes the worktree unless `keepWorktree: true`, stale unapplied delegations are swept after `AEO_WORKTREE_TTL_HOURS` (default 24), and `discard_delegation` covers kept, conflicted, or abandoned delegations.
+Timeouts, print-timeout, and process kill limits are documented in the [Antigravity bridge README](../bridge/antigravity-mcp/README.md). On model quota exhaustion the bridge retries with the models listed in `AEO_AGY_FALLBACK_MODELS` (default `gemini-4-neon-high,gemini-4-carbon-high,gemini-4-hydrogen-high`; `none` disables) before returning `quota_or_auth_failure`. Worktree isolation (`isolation: "worktree"`) runs the engineer in a detached worktree for parallel delegations, applied via `apply_delegation`; a successful apply removes the worktree unless `keepWorktree: true`, stale unapplied delegations are swept after `AEO_WORKTREE_TTL_HOURS` (default 24), and `discard_delegation` covers kept, conflicted, or abandoned delegations.
 
 [bridge/cursor-mcp](../bridge/cursor-mcp/README.md) exposes `delegate_cursor` for the same Implementation Engineer contract. It is the fallback when Antigravity is unavailable and a parallel peer of Antigravity. It supports worktree isolation (`isolation: "worktree"`) with `apply_delegation` and `discard_delegation` for parallel delegations on independent scopes, with the same automatic worktree removal on successful apply and TTL sweep behavior as the Antigravity bridge. Register `aeo-cursor` manually (see the bridge README, [presets/claude/mcp-entry.cursor.example.json](../presets/claude/mcp-entry.cursor.example.json), and [presets/codex/mcp-entry.cursor.example.toml](../presets/codex/mcp-entry.cursor.example.toml)). The installer copies only the Antigravity bridge today.
 

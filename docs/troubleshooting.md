@@ -22,7 +22,7 @@ The bridge runs `process.env.AGY_BIN` or `agy`. Install the Antigravity CLI and 
 
 Antigravity quotas are tracked per model family. If the requested model's individual quota is reached (HTTP 429 / `RESOURCE_EXHAUSTED`), the Antigravity CLI exits with a quota error indicating when the quota resets.
 
-The bridge classifies this as `quota_or_auth_failure` (`Kind: quota`) and automatically retries the assignment using the next configured fallback model from `AEO_AGY_FALLBACK_MODELS`. Fallback happens only for quota exhaustion (`Kind: quota`), never for authentication failures (`Kind: auth`). This environment variable defaults to `gemini-3.8-flash-high`. To specify multiple fallback candidates in order of preference, supply a comma-separated list of model slugs; set it to `"none"` or an empty string to disable fallback.
+The bridge classifies this as `quota_or_auth_failure` (`Kind: quota`) and automatically retries the assignment using the next configured fallback model from `AEO_AGY_FALLBACK_MODELS`. Fallback happens only for quota exhaustion (`Kind: quota`), never for authentication failures (`Kind: auth`). This environment variable defaults to `gemini-4-neon-high,gemini-4-carbon-high,gemini-4-hydrogen-high`. To specify multiple fallback candidates in order of preference, supply a comma-separated list of model slugs; set it to `"none"` or an empty string to disable fallback.
 
 Retries respect the delegation time budget: if less than 2 minutes remain in the bridge hard timeout, fallback is skipped. When fallback occurs, the final delegation report lists each fallback attempt and indicates the model actually used to complete the run.
 

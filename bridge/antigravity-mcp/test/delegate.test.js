@@ -2260,7 +2260,7 @@ test("agent_failure with quota-like stdout fields does not trigger model fallbac
     try {
         const result = await delegateToAntigravity(
             { prompt: "Update the parser.", cwd: directory },
-            { spawnImpl, env: { AEO_WORKTREE_ROOT: sharedWorktreeRoot, AEO_AGY_FALLBACK_MODELS: "gemini-3.8-flash-high" } }
+            { spawnImpl, env: { AEO_WORKTREE_ROOT: sharedWorktreeRoot, AEO_AGY_FALLBACK_MODELS: "gemini-4-neon-high" } }
         );
 
         assert.equal(result.outcome, "agent_failure");
@@ -2290,7 +2290,7 @@ test("runWithModelFallback defaults hardTimeoutMs when omitted", async () => {
 });
 
 test("resolveFallbackModels and modelEncodesEffort follow env and slug rules", () => {
-    assert.deepEqual(resolveFallbackModels({}), ["gemini-3.8-flash-high"]);
+    assert.deepEqual(resolveFallbackModels({}), ["gemini-4-neon-high", "gemini-4-carbon-high", "gemini-4-hydrogen-high"]);
     assert.deepEqual(resolveFallbackModels({ AEO_AGY_FALLBACK_MODELS: "none" }), []);
     assert.deepEqual(resolveFallbackModels({ AEO_AGY_FALLBACK_MODELS: "" }), []);
     assert.deepEqual(
@@ -2298,8 +2298,8 @@ test("resolveFallbackModels and modelEncodesEffort follow env and slug rules", (
         ["a-model", "b.model"]
     );
 
-    assert.equal(modelEncodesEffort("gemini-3.8-flash-high"), true);
-    assert.equal(modelEncodesEffort("gemini-3.8-flash"), false);
+    assert.equal(modelEncodesEffort("gemini-4-neon-high"), true);
+    assert.equal(modelEncodesEffort("gemini-4-neon"), false);
 });
 
 test("quota failure with fallback disabled reports quota_or_auth_failure once", async () => {
@@ -2345,7 +2345,7 @@ test("auth failure does not trigger model fallback", async () => {
     }
 });
 
-test("quota then success falls back to default flash-high model without effort on retry", async () => {
+test("quota then success falls back to default neon-high model without effort on retry", async () => {
     const directory = await tempDirectory();
     const { spawnImpl, calls } = sequentialMockSpawn([
         QUOTA_SPAWN_BEHAVIOR,
@@ -2368,15 +2368,15 @@ test("quota then success falls back to default flash-high model without effort o
 
         const secondArgs = calls[1].args;
         const modelIdx = secondArgs.indexOf("--model");
-        assert.equal(secondArgs[modelIdx + 1], "gemini-3.8-flash-high");
+        assert.equal(secondArgs[modelIdx + 1], "gemini-4-neon-high");
         assert.equal(secondArgs.includes("--effort"), false);
 
         assert.match(
             result.text,
-            /Model fallback: default -> gemini-3.8-flash-high \(quota exhausted; Resets in 116h11m21s\)/
+            /Model fallback: default -> gemini-4-neon-high \(quota exhausted; Resets in 116h11m21s\)/
         );
         assert.match(result.text, /effort omitted/);
-        assert.equal(result.modelUsed, "gemini-3.8-flash-high");
+        assert.equal(result.modelUsed, "gemini-4-neon-high");
         assert.equal(result.attempts.length, 2);
 
         const firstPromptIdx = firstArgs.indexOf("-p");
@@ -2397,9 +2397,9 @@ test("explicit fallback model that already encodes effort does not retry on quot
             {
                 prompt: "Update the parser.",
                 cwd: directory,
-                model: "gemini-3.8-flash-high"
+                model: "gemini-4-neon-high"
             },
-            { spawnImpl, env: {} }
+            { spawnImpl, env: { AEO_AGY_FALLBACK_MODELS: "gemini-4-neon-high" } }
         );
 
         assert.equal(result.outcome, "quota_or_auth_failure");

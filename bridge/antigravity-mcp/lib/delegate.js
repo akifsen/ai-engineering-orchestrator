@@ -89,7 +89,7 @@ function waitForChildExit(child, graceMs) {
 
 const EFFORTS = new Set(["low", "medium", "high"]);
 const MODEL_SLUG = /^[A-Za-z0-9._:-]+$/;
-export const DEFAULT_FALLBACK_MODELS = ["gemini-3.8-flash-high"];
+export const DEFAULT_FALLBACK_MODELS = ["gemini-4-neon-high", "gemini-4-carbon-high", "gemini-4-hydrogen-high"];
 const MODEL_ENCODES_EFFORT_REGEX = /-(low|medium|high|xhigh|max)$/i;
 
 export function modelEncodesEffort(slug) {

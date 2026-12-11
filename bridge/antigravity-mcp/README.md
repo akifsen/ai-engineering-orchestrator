@@ -117,13 +117,13 @@ Set `AEO_AGY_FALLBACK_MODELS` to configure fallback models when model quota is e
 
 ```bash
 # Windows
-set AEO_AGY_FALLBACK_MODELS=gemini-3.8-flash-high
+set AEO_AGY_FALLBACK_MODELS=gemini-4-neon-high,gemini-4-carbon-high,gemini-4-hydrogen-high
 
 # macOS or Linux
-export AEO_AGY_FALLBACK_MODELS=gemini-3.8-flash-high
+export AEO_AGY_FALLBACK_MODELS=gemini-4-neon-high,gemini-4-carbon-high,gemini-4-hydrogen-high
 ```
 
-`AEO_AGY_FALLBACK_MODELS` accepts a comma-separated list of model slugs. It defaults to `gemini-3.8-flash-high`. Set it to an empty string or the word `"none"` to disable model fallback. Fallback occurs only for quota exhaustion (`Kind: quota`), never for authentication failures (`Kind: auth`). When fallback occurs, the delegation report names each fallback attempt (`Model fallback: <from> -> <to> (quota exhausted...)`) and identifies the model actually used (`modelUsed` on the result object, `Model: <slug>` line, and `Execution metadata:` model field). When a fallback slug encodes its own effort suffix (`-low`, `-medium`, `-high`, `-xhigh`, `-max`), the retry omits `--effort`, because agy rejects a conflicting pair.
+`AEO_AGY_FALLBACK_MODELS` accepts a comma-separated list of model slugs. It defaults to `gemini-4-neon-high,gemini-4-carbon-high,gemini-4-hydrogen-high`. Set it to an empty string or the word `"none"` to disable model fallback. Fallback occurs only for quota exhaustion (`Kind: quota`), never for authentication failures (`Kind: auth`). When fallback occurs, the delegation report names each fallback attempt (`Model fallback: <from> -> <to> (quota exhausted...)`) and identifies the model actually used (`modelUsed` on the result object, `Model: <slug>` line, and `Execution metadata:` model field). When a fallback slug encodes its own effort suffix (`-low`, `-medium`, `-high`, `-xhigh`, `-max`), the retry omits `--effort`, because agy rejects a conflicting pair.
 
 Set `AEO_WORKTREE_TTL_HOURS` to control automatic removal of stale bridge worktrees:
 
